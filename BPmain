@@ -1,0 +1,100 @@
+echo "# BudgetPlanner" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/kevineaton95-lgtm/BudgetPlanner.git
+git push -u origin main
+
+# =============================
+# SIMPLE BUDGET PLANNER
+# Works in Pydroid 3
+# =============================
+
+def line():
+    print("=" * 40)
+
+
+while True:
+
+    line()
+    print("        MONTHLY BUDGET PLANNER")
+    line()
+
+    # Get monthly income
+    while True:
+        try:
+            income = float(input("Enter your monthly income (R): "))
+            if income < 0:
+                print("Income cannot be negative.")
+                continue
+            break
+        except ValueError:
+            print("Please enter a valid number.")
+
+    expenses = []
+    total_expenses = 0
+
+    # Add expenses
+    while True:
+
+        line()
+        expense_name = input("Enter expense name (or type 'done'): ")
+
+        if expense_name.lower() == "done":
+            break
+
+        while True:
+            try:
+                expense_amount = float(
+                    input(f"Enter amount for {expense_name} (R): ")
+                )
+
+                if expense_amount < 0:
+                    print("Amount cannot be negative.")
+                    continue
+
+                break
+
+            except ValueError:
+                print("Please enter a valid number.")
+
+        expenses.append((expense_name, expense_amount))
+        total_expenses += expense_amount
+
+        print(f"{expense_name} added successfully.")
+
+    # Calculate leftover
+    leftover = income - total_expenses
+
+    # Display summary
+    line()
+    print("           BUDGET SUMMARY")
+    line()
+
+    print(f"Monthly Income : R{income:,.2f}")
+    print(f"Total Expenses : R{total_expenses:,.2f}")
+
+    line()
+    print("Expenses:")
+
+    if len(expenses) == 0:
+        print("No expenses entered.")
+    else:
+        for name, amount in expenses:
+            print(f"- {name}: R{amount:,.2f}")
+
+    line()
+
+    if leftover > 0:
+        print(f"Money Left Over : R{leftover:,.2f}")
+        print("Good job staying within budget!")
+    elif leftover < 0:
+        print(f"Overspent By : R{abs(leftover):,.2f}")
+        print("Warning: You are over budget.")
+    else:
+        print("You broke even exactly.")
+
+    line()
+
+    # Restart option
